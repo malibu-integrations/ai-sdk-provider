@@ -1,0 +1,63 @@
+{
+  "name": "@malibu-ai/ai-sdk-provider",
+  "version": "0.1.0",
+  "description": "Vercel AI SDK provider for Malibu (52+ uncensored, TEE, and frontier models via https://api.malibu.tech/v1)",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/esm/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/malibu-integrations/ai-sdk-provider.git"
+  },
+  "homepage": "https://malibu.tech/console/keys/?ref=ghaisdk",
+  "bugs": {
+    "url": "https://github.com/malibu-integrations/ai-sdk-provider/issues"
+  },
+  "keywords": [
+    "ai",
+    "ai-sdk",
+    "vercel",
+    "malibu",
+    "llm",
+    "openai-compatible",
+    "uncensored",
+    "tee"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build:esm": "tsc -p tsconfig.json",
+    "build:cjs": "tsc -p tsconfig.cjs.json && node scripts/rename-cjs.mjs",
+    "build": "npm run build:esm && npm run build:cjs",
+    "test": "node --test test/malibu-provider.test.mjs",
+    "prepublishOnly": "npm run typecheck && npm run build"
+  },
+  "dependencies": {
+    "@ai-sdk/openai-compatible": "^3.0.102",
+    "@ai-sdk/provider": "^4.0.40",
+    "@ai-sdk/provider-utils": "^5.0.90"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^7.0.2"
+  }
+}
